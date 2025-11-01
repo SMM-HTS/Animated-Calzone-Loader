@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>D.P. Dough — Loading Animation</title>
+    <style>
+        /* --------------------------
+   Lightweight loading animation
+   - No frameworks
+   - Inline SVG asset (vector)
+   - Smooth infinite loop
+   -------------------------- */
+
+        /* tweakable variables */
+        :root {
+            --car-width: 360px;
+            /* car width */
+            --gap: 120px;
+            /* spacing between cars */
+            --speed: 4.2s;
+            /* speed of animation */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #fff;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-stage {
+            width: 100%;
+            max-width: 1200px;
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .track {
+            position: absolute;
+            left: calc(-1 * (var(--car-width) + var(--gap)));
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: var(--gap);
+            animation: drive var(--speed) linear infinite;
+            will-change: transform;
+        }
+
+        .car {
+            width: var(--car-width);
+            height: auto;
+            flex: 0 0 var(--car-width);
+            display: block;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .car svg {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        @keyframes drive {
+            0% {
+                transform: translateY(-50%) translateX(0)
+            }
+
+            100% {
+                transform: translateY(-50%) translateX(calc(var(--car-width) + var(--gap) + 100vw))
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .track {
+                animation: none;
+                transform: translateY(-50%)
+            }
+        }
+
+        .center-note {
+            text-align: center;
+            margin-top: 14px;
+            color: #111;
+            font-size: 14px;
+            opacity: .9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-stage" role="img" aria-label="D.P. Dough delivery car loading animation">
+        <div class="track">
+            <div class="car">
+                <!-- Inline SVG (Brand Colors) -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img"
+                    aria-label="D.P. Dough delivery car">
+                    <defs>
+                        <style>
+                            .red {
+                                fill: #D71920
+                            }
+
+                            .black {
+                                fill: #0a0a0a
+                            }
+
+                            .white {
+                                fill: #ffffff
+                            }
+
+                            .wheel {
+                                fill: #111;
+                                stroke: #D71920;
+                                stroke-width: 6
+                            }
+
+                            .logo-circle {
+                                fill: #D71920;
+                                stroke: #111;
+                                stroke-width: 4
+                            }
+
+                            .logo-text {
+                                font-family: Arial, Helvetica, sans-serif;
+                                font-size: 28px;
+                                font-weight: 700;
+                                fill: #fff
+                            }
+                        </style>
+                    </defs>
+                    <g transform="translate(40,60) scale(0.8)">
+                        <path
+                            d="M40 170 Q60 120 140 120 H580 Q640 120 700 150 Q760 180 780 210 L780 240 Q720 260 640 260 H160 Q90 260 40 210 Z"
+                            class="black" opacity="0.08" />
+                        <path
+                            d="M60 150 Q90 100 170 100 H600 Q660 100 720 130 Q760 155 780 185 L780 210 Q720 240 640 240 H170 Q110 240 60 200 Z"
+                            class="red" />
+                        <path d="M200 110 H520 Q545 110 560 130 L620 180 H240 Q220 170 200 150 Z" class="white"
+                            opacity="0.95" />
+                        <rect x="620" y="180" width="90" height="20" rx="8" class="black" opacity="0.12" />
+                        <g transform="translate(180,235)">
+                            <circle r="45" class="wheel" />
+                            <circle r="18" class="black" />
+                        </g>
+                        <g transform="translate(600,235)">
+                            <circle r="45" class="wheel" />
+                            <circle r="18" class="black" />
+                        </g>
+                        <g transform="translate(350,165)">
+                            <circle r="70" class="logo-circle" />
+                            <text x="0" y="-8" text-anchor="middle" class="logo-text">D.P. DOUGH</text>
+                            <text x="0" y="22" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+                                font-size="12" font-weight="700" fill="#fff">The Original Calzone Co.</text>
+                        </g>
+                        <text x="90" y="150" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700"
+                            fill="#fff" transform="rotate(-12 90,150)">OPEN LATE</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="car" aria-hidden="true">
+                <!-- Duplicate SVG for seamless looping -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img"
+                    aria-label="D.P. Dough delivery car">
+                    <defs>
+                        <style>
+                            .red {
+                                fill: #D71920
+                            }
+
+                            .black {
+                                fill: #0a0a0a
+                            }
+
+                            .white {
+                                fill: #ffffff
+                            }
+
+                            .wheel {
+                                fill: #111;
+                                stroke: #D71920;
+                                stroke-width: 6
+                            }
+
+                            .logo-circle {
+                                fill: #D71920;
+                                stroke: #111;
+                                stroke-width: 4
+                            }
+
+                            .logo-text {
+                                font-family: Arial, Helvetica, sans-serif;
+                                font-size: 28px;
+                                font-weight: 700;
+                                fill: #fff
+                            }
+                        </style>
+                    </defs>
+                    <g transform="translate(40,60) scale(0.8)">
+                        <path
+                            d="M40 170 Q60 120 140 120 H580 Q640 120 700 150 Q760 180 780 210 L780 240 Q720 260 640 260 H160 Q90 260 40 210 Z"
+                            class="black" opacity="0.08" />
+                        <path
+                            d="M60 150 Q90 100 170 100 H600 Q660 100 720 130 Q760 155 780 185 L780 210 Q720 240 640 240 H170 Q110 240 60 200 Z"
+                            class="red" />
+                        <path d="M200 110 H520 Q545 110 560 130 L620 180 H240 Q220 170 200 150 Z" class="white"
+                            opacity="0.95" />
+                        <rect x="620" y="180" width="90" height="20" rx="8" class="black" opacity="0.12" />
+                        <g transform="translate(180,235)">
+                            <circle r="45" class="wheel" />
+                            <circle r="18" class="black" />
+                        </g>
+                        <g transform="translate(600,235)">
+                            <circle r="45" class="wheel" />
+                            <circle r="18" class="black" />
+                        </g>
+                        <g transform="translate(350,165)">
+                            <circle r="70" class="logo-circle" />
+                            <text x="0" y="-8" text-anchor="middle" class="logo-text">D.P. DOUGH</text>
+                            <text x="0" y="22" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+                                font-size="12" font-weight="700" fill="#fff">The Original Calzone Co.</text>
+                        </g>
+                        <text x="90" y="150" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700"
+                            fill="#fff" transform="rotate(-12 90,150)">OPEN LATE</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div class="center-note">Loading…</div>
+</body>
+
+</html>
